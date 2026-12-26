@@ -1,41 +1,28 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# IDE files.
+/**/.idea/
+/**/.vscode/
+/**/.vs/
+/**/.cursor/
+# AI files.
+/**/.claude/
+/**/.codex/
+/**/.ai/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# Bun/Next dependencies.
+/node_modules/
+/next-env.d.ts
+# Distribution files.
+/**/.next/
+/**/dist/
+/**/build/
+/**/out/
+/**/*.tsbuildinfo*
 
-# testing
-/coverage
+# Environment variables.
+/**/*.env*
+!/**/.env.example
+!/**/.env.*.example
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Operating system's files.
+/**/.DS_Store
+/**/*.ini
