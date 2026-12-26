@@ -1,0 +1,26 @@
+# Git and GitHub files.
+.git
+.github
+
+# Bun dependencies.
+**/node_modules
+
+# Build, coverage, and generated TypeScript files.
+**/.next
+**/dist
+**/build
+**/out
+**/coverage
+**/*.tsbuildinfo*
+next-env.d.ts
+
+# Environment variables.
+**/*.env*
+**/.env*
+
+# Certificates and private keys.
+**/*.pem
+**/*.key
+
+# Operating system files.
+**/.DS_Store
