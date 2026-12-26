@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Checks the frontend application's code quality.
+---
+name: Continuous Integration.
+on:
+    workflow_dispatch:
+    push:
+    pull_request:
+permissions:
+    contents: read
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+env:
+    BUN_VERSION: "1.4.0"
+jobs:
+    quality:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        env:
+            NEXT_TELEMETRY_DISABLED: "1"
+            NEXT_PUBLIC_WEBSITE_ENDPOINT_URL: http://localhost:3000
+            NEXT_PUBLIC_API_ENDPOINT_URL: http://localhost:3001
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+            - name: Set up Node
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "24"
+            - name: Set up Bun
+              uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Cache Bun dependencies
+              uses: actions/cache@v6
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+            - name: Check dependency deduplication
+              run: bun dedupe --check
+            - name: Check formatting
+              run: bun run format:check
+            - name: Lint the code
+              run: bun run lint
+            - name: Check TypeScript types
+              run: bun run typecheck
+            - name: Initialize the test environment
+              run: bun run test:init
+            - name: Run tests
+              env:
+                  NODE_ENV: test
+              run: bun run test
+            - name: Lint the Dockerfile
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                  dockerfile: Dockerfile
+                  config: ./.hadolint.yaml
+            - name: Validate Docker Compose configuration
+              run: docker compose config --quiet
+            - name: Build the frontend
+              env:
+                  NODE_ENV: production
+              run: bun run build
