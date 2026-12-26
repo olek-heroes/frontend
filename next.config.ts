@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
+import { resolve } from "node:path";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
-};
-
-export default nextConfig;
+export default {
+    output: "standalone",
+    devIndicators: false,
+    reactCompiler: true,
+    trailingSlash: true,
+    turbopack: { 
+        root: resolve(__dirname, "..") 
+    },
+} satisfies NextConfig
