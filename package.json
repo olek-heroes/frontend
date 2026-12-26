@@ -16,6 +16,7 @@
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
         "lint:staged": "lint-staged",
         "typecheck": "next typegen && tsc --noEmit && tsc --project tsconfig.test.json",
+        "test:init": "test -e .env || test -L .env || cp .env.example .env",
         "test": "bun test --pass-with-no-tests"
     },
     "dependencies": {
