@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://www.schemastore.org/dependabot-2.0.json
+# Groups dependency updates on the organization's monthly schedule.
+---
+version: 2
+multi-ecosystem-groups:
+    dependencies:
+        schedule:
+            interval: monthly
+            time: "09:00"
+            timezone: Europe/Warsaw
+        open-pull-requests-limit: 10
+        labels:
+            - deps
+        commit-message:
+            prefix: "chore(deps):"
+updates:
+    - package-ecosystem: github-actions
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+    - package-ecosystem: bun
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+    - package-ecosystem: docker
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+    - package-ecosystem: docker-compose
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
