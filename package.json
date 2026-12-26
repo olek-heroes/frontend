@@ -1,11 +1,22 @@
 {
-  "name": "olek-heroes",
-  "version": "0.1.0",
+  "name": "@enershift/frontend",
+  "version": "0.0.0",
   "private": true,
+  "description": "Aplikacja webowa dla projektu na konkurs HackHeroes.",
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lefthook": "lefthook install",
+    "commitlint": "commitlint",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --no-error-on-unmatched-pattern .",
+    "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
+    "lint:staged": "lint-staged",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "bun test --pass-with-no-tests"
   },
   "dependencies": {
     "next": "16.2.6",
@@ -13,18 +24,39 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/bun": "^1.4.0",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "lefthook": "^2.3.3",
+    "lint-staged": "^17.4.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
-  "ignoreScripts": [
-    "sharp",
-    "unrs-resolver"
-  ],
+  "lint-staged": {
+    "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
+      "oxlint --fix",
+      "oxfmt --write"
+    ],
+    "**/*.{json,jsonc,json5,md,mdx,yml,yaml,css,toml}": [
+      "oxfmt --write --no-error-on-unmatched-pattern"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "packageManager": "bun@1.4.0",
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
