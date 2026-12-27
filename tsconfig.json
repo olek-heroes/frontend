@@ -34,7 +34,7 @@
         ],
         "paths": {
             "@/enershift/*": ["./src/*"]
-        },
+        }
     },
     "include": [
         "next-env.d.ts",
