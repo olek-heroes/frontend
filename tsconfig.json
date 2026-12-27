@@ -2,7 +2,7 @@
     "$schema": "https://json.schemastore.org/tsconfig.json",
     "compileOnSave": false,
     "compilerOptions": {
-        // Compilation and module resolution.
+        // Kompilacja i rozwiązywanie modułów.
         "target": "ES2017",
         "lib": ["dom", "dom.iterable", "esnext"],
         "allowJs": false,
@@ -17,7 +17,7 @@
         "isolatedModules": true,
         "jsx": "react-jsx",
         "incremental": true,
-        // Strictness checks beyond the strict preset.
+        // Ustawienia sprawdzania typów i pozostałe kontrole.
         "strict": true,
         "noImplicitOverride": true,
         "noFallthroughCasesInSwitch": true,
@@ -25,7 +25,7 @@
         "allowUnreachableCode": false,
         "allowUnusedLabels": false,
         "noUncheckedIndexedAccess": true,
-        // Frontend and tooling types.
+        // Typy aplikacji i narzędzi.
         "types": ["node", "react", "react-dom"],
         "plugins": [
             {
@@ -35,7 +35,6 @@
         "paths": {
             "@/enershift/*": ["./src/*"]
         },
-        "esModuleInterop": true
     },
     "include": [
         "next-env.d.ts",
