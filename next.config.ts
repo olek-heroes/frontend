@@ -11,6 +11,7 @@ export default {
     devIndicators: false,
     reactCompiler: true,
     trailingSlash: true,
+    typedRoutes: true,
     turbopack: {
         root: resolve(__dirname, ".."),
     },
