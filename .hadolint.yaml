@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/hadolint/hadolint/master/contrib/hadolint.json
-# Enforces Dockerfile rules and required image labels.
+# Sprawdza plik Dockerfile i wymagane etykiety obrazu.
 ---
 strict-labels: true
 label-schema:
@@ -7,7 +7,7 @@ label-schema:
     org.opencontainers.image.description: text
     org.opencontainers.image.version: semver
     org.opencontainers.image.authors: text
-    # The repository has no declared license. NOASSERTION is not a license expression.
+    # Repozytorium nie ma zadeklarowanej licencji. Wartość NOASSERTION oznacza brak takiej deklaracji.
     org.opencontainers.image.licenses: text
     org.opencontainers.image.url: url
     org.opencontainers.image.documentation: url
