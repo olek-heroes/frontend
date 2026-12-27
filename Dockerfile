@@ -39,6 +39,6 @@ COPY --from=builder /workspace/frontend/.next/static/ ./frontend/.next/static/
 COPY --from=builder /workspace/frontend/public/ ./frontend/public/
 RUN mkdir -p frontend/.next/cache && chown node:node frontend/.next/cache
 
-USER node
+USER 1000:1000
 EXPOSE 3000/tcp
 CMD ["node", "frontend/server.js"]
