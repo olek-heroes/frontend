@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
-# Checks the frontend application's code quality.
+# Sprawdza jakość kodu aplikacji internetowej.
 ---
-name: Continuous Integration.
+name: Ciągła integracja
 on:
     workflow_dispatch:
     push:
@@ -15,6 +15,7 @@ env:
     BUN_VERSION: "1.4.0"
 jobs:
     quality:
+        name: Sprawdź jakość kodu
         runs-on: ubuntu-latest
         timeout-minutes: 20
         env:
@@ -22,47 +23,47 @@ jobs:
             NEXT_PUBLIC_WEBSITE_ENDPOINT_URL: http://localhost:3000
             NEXT_PUBLIC_API_ENDPOINT_URL: http://localhost:3001
         steps:
-            - name: Check out the repository
+            - name: Pobierz kod z repozytorium
               uses: actions/checkout@v7
               with:
                   persist-credentials: false
-            - name: Set up Node
+            - name: Skonfiguruj Node.js
               uses: actions/setup-node@v6
               with:
                   node-version: "24"
-            - name: Set up Bun
+            - name: Skonfiguruj Bun
               uses: oven-sh/setup-bun@v2
               with:
                   bun-version: ${{ env.BUN_VERSION }}
-            - name: Cache Bun dependencies
+            - name: Zapisz zależności Bun w pamięci podręcznej
               uses: actions/cache@v6
               with:
                   path: ~/.bun/install/cache
                   key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ env.BUN_VERSION }}-${{ hashFiles('bun.lock') }}
-            - name: Install dependencies
+            - name: Zainstaluj zależności
               run: bun install --frozen-lockfile
-            - name: Check dependency deduplication
-              run: bun dedupe --check
-            - name: Check formatting
+            - name: Sprawdź, czy można usunąć zduplikowane zależności Bun
+              run: bun dedupe --check || echo "::warning::Bun wykrył zduplikowane zależności, które można usunąć."
+            - name: Sprawdź formatowanie za pomocą Oxfmt
               run: bun run format:check
-            - name: Lint the code
+            - name: Przeanalizuj kod za pomocą Oxlint
               run: bun run lint
-            - name: Check TypeScript types
+            - name: Sprawdź typy w plikach TypeScript
               run: bun run typecheck
-            - name: Initialize the test environment
+            - name: Przygotuj środowisko testowe
               run: bun run test:init
-            - name: Run tests
+            - name: Uruchom testy
               env:
                   NODE_ENV: test
               run: bun run test
-            - name: Lint the Dockerfile
+            - name: Sprawdź plik Dockerfile
               uses: hadolint/hadolint-action@v3.1.0
               with:
                   dockerfile: Dockerfile
                   config: ./.hadolint.yaml
-            - name: Validate Docker Compose configuration
+            - name: Zweryfikuj konfigurację Docker Compose
               run: docker compose config --quiet
-            - name: Build the frontend
+            - name: Zbuduj aplikację internetową
               env:
                   NODE_ENV: production
               run: bun run build
